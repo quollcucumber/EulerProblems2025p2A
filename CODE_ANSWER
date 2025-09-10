@@ -1,0 +1,28 @@
+#include <bits/stdc++.h>
+#define int long long
+using namespace std;
+
+signed main() {
+    // This program is for the 2025 Euler problem 2A.
+    // This code was written by Rowan Conway on the 10/9/2025
+    int total = 0;
+    for(int i = 100000; i <= 999999; i++) {
+        //tries all six digit numbers;
+        map<int, int> m;
+        int val  = i;
+        for(int j = 0; j < 6; j++) {
+            m[val % 10]++; // adds this digit;
+            val /= 10;
+        }
+        //now we check that all of them are 2
+        bool works = true;
+        for(pair<int, int> j : m) {
+            if(j.second != 2) works = false;
+        }
+        if(works) total++;
+        //If it satisfies the constraints, add one
+    }
+    //print the total;
+    cout<<total<<'\n';
+    return 0;
+}
